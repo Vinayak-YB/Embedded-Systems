@@ -1,0 +1,9 @@
+Exercise 3 - Feedback (Task 2)
+
+Pulse width modulation is an interesting concept, and using different frequencies to play melodies was fun (I chose the Hagrid tune for it).
+Two issues I faced but figured out during this were, the melody was silent when the pull-down resistor on P3.6 stayed enabled while the pin was used as the PWM output.
+Knocks were missed at first, because the piezo spike is very short and the pin was only checked once per millisecond.
+
+Thank you,
+Vinayak Bhusthali
+Mtr No. 6028708
