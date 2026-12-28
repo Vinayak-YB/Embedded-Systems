@@ -1,0 +1,11 @@
+Exercise 4 - Feedback (Task 2)
+
+Redoing the jukebox with two separate signal paths and relay to switch between them was interesting. 
+I had some issues with target connection - TI MSP430 USB1/MSP430 : Target must be connected before loading program. 
+Eventually fingured the issue was with the workspace and reset the project to run the latest code. 
+I have attached task b as a separate text file.
+
+
+Thank you,
+Vinayak Bhusthali
+Mtr No. 6028708
