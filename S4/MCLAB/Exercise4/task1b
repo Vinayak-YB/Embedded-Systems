@@ -1,0 +1,41 @@
+Exercise 4 - Part b
+Vinayak Bhusthali, 
+Mtr No. 6028708
+
+1. In a separate text file elaborate two advantages compared to the readout structure of Exercise Sheet 3. (1 pt.)
+
+Ans :
+
+(1) No polling, interrupt and no missed knock reading
+In Exercise 3 the piezo was read directly on P3.6 with P3IN, so the program had to poll the pin every ~100 us, and a short spike could still be missed. 
+In this exe 4 the analog end turns the knock into a clean digital level and the microcontroller reacts to it with a pin interrupt. 
+CPU does not watch the signal anymore.A knock cannot be missed between two readings.
+
+(2) Separate signal paths for listening and playing.
+In Exercise 3 one pin (P3.6) was both the PWM output and the sensor input, so the running code had to switch the pin direction and the pull-down resistor around every melody.
+Now the relay connects the buzzer to either the PWM pin or the front-end, so no pin has to be reconfigured.
+
+2. Describe the signal flow originating from the buzzer through the relays, the analog front-end, the microcontroller and back. 
+
+Ans : 
+Knock (listening, relay off):
+Buzzer (piezo) -> voltage spike -> CON4 middle pin -> relay contact (coil off) -> CON4 side pin -> DAC_IN -> input resistor -> analog front-end (op-amp IC5) -> comparator against the threshold set by P1 -> COMP_OUT -> INTERRUPT_PIN (P1.3) -> ISR sets a flag -> main loop counts the knocks (1 or 2 within one second).
+
+Melody (playing, relay on):
+Main loop sets REL_STAT high -> transistor T1 switches the relay coil -> the relay contact moves to the other side pin -> PWM_PIN (P3.6, Timer_A output TA0.2, 50 % duty cycle at the note frequency) -> CON4 side pin -> relay contact -> CON4 middle pin -> buzzer plays the note. After the melody REL_STAT goes low and the buzzer is connected to the front-end again. 
+The relay coil is only powered while a melody is playing, which saves power.
+
+3. In addition, identify significant components and characterize their main functionality
+
+Ans :
+
+- Piezo buzzer: works as sensor (a knock creates a voltage spike) and as a speaker (a PWM signal makes it sound).
+- Relay (5 V, coil about 178 Ohm, about 28 mA when on): changeover switch that connects the buzzer either to the front-end or to the PWM pin.
+- Transistor T1 (BSS123, N MOSFET): switches the coil current, so the pin REL_STAT only has to drive a gate.
+- Diode D13 : freewheeling diode across the coil, protects T1 from the voltage spike when the coil is switched off.
+- LED D8 (red) on the comparator output: shows when a knock is detected.
+- Microcontroller MSP430G2553: pin interrupt on P1.3 for the knock, Timer_A on P3.6 for
+  the PWM melody, and GPIO P1.4 for the relay.
+  
+  
+  
